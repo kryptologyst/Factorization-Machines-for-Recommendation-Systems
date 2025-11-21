@@ -1,0 +1,33 @@
+# Experiment configuration for comprehensive model comparison
+experiment:
+  name: "model_comparison"
+  description: "Comprehensive comparison of recommendation models"
+  seed: 42
+  n_trials: 3
+
+models:
+  factorization_machine:
+    latent_dim: [32, 64, 128]
+    learning_rate: [0.001, 0.01, 0.1]
+    reg_param: [0.001, 0.01, 0.1]
+  
+  popularity:
+    pass
+  
+  user_knn:
+    k: [10, 20, 50]
+    similarity: ["cosine", "pearson"]
+  
+  item_knn:
+    k: [10, 20, 50]
+    similarity: ["cosine", "pearson"]
+
+data:
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  min_interactions: 5
+
+evaluation:
+  metrics: ["precision@10", "recall@10", "ndcg@10", "map@10", "hitrate@10", "coverage", "novelty", "diversity"]
+  k_values: [5, 10, 20]

@@ -1,0 +1,31 @@
+# Default configuration for Factorization Machine experiments
+model:
+  name: "factorization_machine"
+  latent_dim: 64
+  learning_rate: 0.01
+  reg_param: 0.01
+  epochs: 100
+  batch_size: 1024
+  early_stopping:
+    patience: 10
+    min_delta: 0.001
+
+data:
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  min_interactions: 5
+  negative_sampling:
+    ratio: 1.0
+    strategy: "random"
+
+evaluation:
+  metrics: ["precision@10", "recall@10", "ndcg@10", "map@10", "hitrate@10"]
+  k_values: [5, 10, 20]
+  diversity_metrics: ["coverage", "novelty", "diversity"]
+
+experiment:
+  name: "fm_baseline"
+  description: "Factorization Machine baseline experiment"
+  seed: 42
+  n_trials: 1
